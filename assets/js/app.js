@@ -195,5 +195,64 @@
     onScroll();
   }
 
+  // Hero Carousel
+  const track = document.getElementById("heroTrack");
+  const dotsWrap = document.getElementById("heroDots");
+  const prevBtn = document.getElementById("heroPrev");
+  const nextBtn = document.getElementById("heroNext");
+  if (track && dotsWrap) {
+    const slides = track.querySelectorAll(".hero-slide");
+    const totalSlides = slides.length;
+    let current = 0;
+    let timer = null;
+
+    function goToSlide(idx) {
+      current = (idx + totalSlides) % totalSlides;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dotsWrap.querySelectorAll(".hero-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === current);
+      });
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(() => goToSlide(current + 1), 5000);
+    }
+
+    function stopAuto() {
+      if (timer) clearInterval(timer);
+    }
+
+    if (prevBtn) prevBtn.addEventListener("click", () => { goToSlide(current - 1); startAuto(); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { goToSlide(current + 1); startAuto(); });
+    dotsWrap.querySelectorAll(".hero-dot").forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.slide));
+        startAuto();
+      });
+    });
+
+    const carousel = document.getElementById("heroCarousel");
+    if (carousel) {
+      carousel.addEventListener("mouseenter", stopAuto);
+      carousel.addEventListener("mouseleave", startAuto);
+    }
+    startAuto();
+  }
+
+  // Benefit & Quality Tabs (LP Malaysia pattern)
+  document.querySelectorAll(".info-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.dataset.tab;
+      document.querySelectorAll(".info-tab-btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === targetId);
+      });
+    });
+  });
+
   renderAll();
 })();

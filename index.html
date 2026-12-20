@@ -16,61 +16,226 @@
     Packing Peti Triplek Aman &middot; Garansi Retur/Refund 100% &middot; Official Store @ergoo.yk
   </div>
 
+  <!-- Single-Row Header: Logo + Nav + Shopee Icon + Chat Admin WA Icon -->
   <header id="siteHeader" class="site-header over-hero">
     <div class="header-inner">
-      <div class="header-top">
+      <div class="header-row">
         <a href="./" class="brand-link" aria-label="ERGOO Home">
           <img src="assets/img/ergoo-logo-white.svg" alt="ERGOO" class="brand-logo logo-white" />
           <img src="assets/img/ergoo-logo-mocha.svg" alt="ERGOO" class="brand-logo logo-mocha" />
         </a>
+
+        <nav class="nav-row" aria-label="Navigasi Utama">
+          <a href="./" class="active">Home</a>
+          <a href="katalog/">Katalog Produk</a>
+          <a href="#kelebihan">Kelebihan</a>
+          <a href="#kategori">Kategori</a>
+          <a href="#semua-produk">Semua Produk</a>
+          <a href="linkbio/">Link Bio</a>
+        </nav>
+
         <div class="header-actions">
-          <a href="https://shopee.co.id/ergoo.yk" target="_blank" rel="noopener" class="pill-link">Shopee Official</a>
-          <a href="https://api.whatsapp.com/send?phone=6289618522970&text=Halo%20kak%2C%20saya%20mau%20tanya%20produk%20Ergoo.%20Bisa%20dibantu%3F" target="_blank" rel="noopener" class="pill-link">Chat Admin</a>
+          <a href="https://shopee.co.id/ergoo.yk" target="_blank" rel="noopener" class="pill-link" aria-label="Shopee Official ERGOO">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span>Shopee</span>
+          </a>
+          <a href="https://api.whatsapp.com/send?phone=6289618522970&text=Halo%20kak%2C%20saya%20mau%20tanya%20produk%20Ergoo.%20Bisa%20dibantu%3F" target="_blank" rel="noopener" class="pill-link" aria-label="Chat Admin via WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Chat Admin</span>
+          </a>
         </div>
       </div>
-      <nav class="nav-row" aria-label="Navigasi Utama">
-        <a href="./" class="active">Home</a>
-        <a href="katalog/">Katalog Produk</a>
-        <a href="#kategori">Kategori</a>
-        <a href="#semua-produk">Semua Produk</a>
-        <a href="linkbio/">Link Bio</a>
-      </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero Full-Bleed -->
-    <section class="hero-section">
-      <img src="assets/img/hero-ergoo.webp" alt="Kaligrafi Kayu Timbul ERGOO di Ruang Tamu Warm Minimalist" class="hero-img" />
-      <div class="hero-overlay">
-        <div class="hero-eyebrow">ERGOO OFFICIAL &middot; #MAKEYOURHOMEHOMEY</div>
-        <h1 class="hero-title">Kaligrafi Kayu Timbul 3D untuk Rumah Lebih Hangat &amp; Bermakna</h1>
-        <p class="hero-sub">Dibuat dari plywood pilihan 8mm dengan finishing vernish halus anti-jamur. Siap kirim ke seluruh Indonesia dengan garansi aman 100%.</p>
-        <div class="hero-cta-row">
-          <a href="#semua-produk" class="btn-primary">Lihat Katalog Produk</a>
-          <a href="https://shopee.co.id/ergoo.yk" target="_blank" rel="noopener" class="btn-outline-light">Belanja di Shopee</a>
-        </div>
+    <!-- Full-Size Hero Carousel (Tanpa Text Overlay) -->
+    <section id="heroCarousel" class="hero-carousel" aria-label="Galeri Utama ERGOO">
+      <div id="heroTrack" class="hero-track">
+        <div class="hero-slide"><img src="assets/img/hero/hero-1.webp" alt="ERGOO Kaligrafi Asmaul Husna Jumbo di Ruang Tamu" /></div>
+        <div class="hero-slide"><img src="assets/img/hero/hero-2.webp" alt="ERGOO Kaligrafi Ayat Kursi Jumbo Warm Minimalist" /></div>
+        <div class="hero-slide"><img src="assets/img/hero/hero-3.webp" alt="ERGOO Kaligrafi Persegi Ayat Kursi 3 Baris" /></div>
+        <div class="hero-slide"><img src="assets/img/hero/hero-4.webp" alt="ERGOO Kaligrafi Allah Muhammad Bulat Kayu Timbul" /></div>
+      </div>
+      <button id="heroPrev" class="hero-arrow prev" type="button" aria-label="Slide Sebelumnya">&#8249;</button>
+      <button id="heroNext" class="hero-arrow next" type="button" aria-label="Slide Berikutnya">&#8250;</button>
+      <div id="heroDots" class="hero-dots" aria-label="Pilih Slide">
+        <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+        <button type="button" class="hero-dot" data-slide="3" aria-label="Slide 4"></button>
       </div>
     </section>
 
-    <!-- USP Strip -->
-    <section class="usp-strip" aria-label="Keunggulan ERGOO">
-      <div class="usp-grid">
-        <div class="usp-item">
-          <strong>Kayu Timbul 3D (8mm)</strong>
-          <span>Bukan stiker tipis, kokoh &amp; bertekstur</span>
+    <!-- Section Benefit (LP Malaysia Style + SVG Icons) + Jaminan Free Retur/Refund -->
+    <section id="kelebihan" class="benefit-section" aria-label="Kelebihan dan Jaminan ERGOO">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Kenapa Memilih ERGOO?</h2>
+          <p class="section-sub">Standar mutu pengerjaan &amp; perlindungan pengiriman yang membuat rumah terasa lebih hangat</p>
         </div>
-        <div class="usp-item">
-          <strong>Vernish Halus Anti-Jamur</strong>
-          <span>Tahan lama &amp; mudah dibersihkan</span>
+
+        <div class="info-tabs" role="tablist" aria-label="Informasi Kualitas ERGOO">
+          <button class="info-tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-usp" data-tab="tab-usp">
+            Kelebihan ERGOO
+          </button>
+          <button class="info-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-quality" data-tab="tab-quality">
+            Kualitas ERGOO
+          </button>
         </div>
-        <div class="usp-item">
-          <strong>Packing Peti Triplek</strong>
-          <span>Aman untuk ukuran jumbo ke luar kota</span>
+
+        <div id="tab-usp" class="tab-panel active" role="tabpanel">
+          <div class="usp-grid">
+            <div class="usp-card">
+              <div class="usp-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 3 21 8 12 13 3 8 12 3"></polygon>
+                  <polyline points="3 12.5 12 17.5 21 12.5"></polyline>
+                  <polyline points="3 17 12 22 21 17"></polyline>
+                </svg>
+              </div>
+              <h3 class="usp-card-title">Timbul 3D Nyata</h3>
+              <p class="usp-card-desc">Papan dasar 8 mm + huruf timbul 2,5 mm Plywood Grade A</p>
+            </div>
+
+            <div class="usp-card">
+              <div class="usp-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <h3 class="usp-card-title">Vernis Anti-Jamur</h3>
+              <p class="usp-card-desc">Permukaan halus mulus, tahan lembab &amp; bebas goresan</p>
+            </div>
+
+            <div class="usp-card">
+              <div class="usp-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <h3 class="usp-card-title">Packing Peti Kayu</h3>
+              <p class="usp-card-desc">Pelindung peti triplek aman kirim ke seluruh Indonesia</p>
+            </div>
+
+            <div class="usp-card">
+              <div class="usp-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="4" r="1.5"></circle>
+                  <path d="M12 5.5L7 10h10l-5-4.5z"></path>
+                  <rect x="4" y="10" width="16" height="11" rx="1.5"></rect>
+                  <line x1="8" y1="14" x2="16" y2="14"></line>
+                  <line x1="8" y1="17" x2="14" y2="17"></line>
+                </svg>
+              </div>
+              <h3 class="usp-card-title">Paku Disediakan</h3>
+              <p class="usp-card-desc">Penyangkut rapi siap pasang langsung di dalam paket</p>
+            </div>
+          </div>
+          <p class="usp-footnote">Setiap pesanan diperiksa satu per satu mengikuti 4 Standar Kualitas ERGOO sebelum dikemas.</p>
         </div>
-        <div class="usp-item">
-          <strong>Garansi Retur 100%</strong>
-          <span>Rusak di perjalanan langsung ganti baru</span>
+
+        <div id="tab-quality" class="tab-panel" role="tabpanel">
+          <div class="usp-grid">
+            <div class="usp-card">
+              <div class="usp-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <h3 class="usp-card-title">Potongan Rapi &amp; Detail</h3>
+              <p class="usp-card-desc">Setiap lengkuk huruf khat dipotong laser-cut presisi</p>
+            </div>
+
+            <div class="usp-card">
+              <div class="usp-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <h3 class="usp-card-title">Cat / Vernis Anti-Jamur</h3>
+              <p class="usp-card-desc">Seluruh permukaan dilapisi cat atau vernis pelindung</p>
+            </div>
+
+            <div class="usp-card">
+              <div class="usp-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                </svg>
+              </div>
+              <h3 class="usp-card-title">Permukaan Depan Halus</h3>
+              <p class="usp-card-desc">Bagian depan papan &amp; huruf terasa rata dan mulus</p>
+            </div>
+
+            <div class="usp-card">
+              <div class="usp-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h3 class="usp-card-title">Bebas Goresan (QC)</h3>
+              <p class="usp-card-desc">Lolos pengecekan visual tanpa lecet sebelum packing peti</p>
+            </div>
+          </div>
+          <p class="usp-footnote">Jaminan mutu diperiksa satu per satu oleh tim QC ERGOO sebelum pengiriman.</p>
+        </div>
+
+        <!-- Garansi Free Retur & Refund Tanpa Ribet -->
+        <div class="guarantee-wrap" aria-label="Jaminan ERGOO Free Retur dan Refund">
+          <div class="guarantee-head">
+            <span class="guarantee-pill">Jaminan ERGOO</span>
+            <h3 class="guarantee-title">Garansi Free Retur &amp; Refund Tanpa Ribet</h3>
+            <p class="guarantee-sub">Belanja dekorasi kayu ukuran besar tetap tenang tanpa khawatir rusak di ekspedisi</p>
+          </div>
+          <div class="guarantee-grid">
+            <div class="guarantee-item">
+              <div class="guarantee-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+              <div>
+                <h4>Tanpa Video Unboxing</h4>
+                <p>Cukup chat admin via WhatsApp jika barang diterima bermasalah.</p>
+              </div>
+            </div>
+            <div class="guarantee-item">
+              <div class="guarantee-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+              </div>
+              <div>
+                <h4>Free Retur 100%</h4>
+                <p>Ongkos kirim retur ditanggung penuh oleh pihak ERGOO.</p>
+              </div>
+            </div>
+            <div class="guarantee-item">
+              <div class="guarantee-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+              </div>
+              <div>
+                <h4>Full Refund / Ganti Baru</h4>
+                <p>Dana kembali penuh atau langsung kirim unit baru jika cacat.</p>
+              </div>
+            </div>
+            <div class="guarantee-item">
+              <div class="guarantee-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+              </div>
+              <div>
+                <h4>Packing Peti Triplek</h4>
+                <p>Perlindungan berlapis khusus produk kayu &amp; ukuran jumbo.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
