@@ -1,0 +1,37 @@
+# ERGOO Static Website — Hardened Apache / cPanel Rules
+Options -Indexes
+ServerSignature Off
+
+RewriteEngine On
+
+# 1. Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Legacy WordPress Link Redirects
+RewriteRule ^whatsappergoo/?$ https://api.whatsapp.com/send?phone=6289618522970&text=Halo%20kak%2C%20saya%20mau%20tanya%20produk%20Ergoo. [R=301,L]
+
+# 3. Block hidden files & sensitive extensions (.git, .env, .htaccess, .sh, .md)
+<FilesMatch "(^\.|^build_cpanel_zip\.sh$|^PAPAN-KERJA\.md$)">
+  Require all denied
+</FilesMatch>
+
+# 4. Security Headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# 5. Browser Caching for Static Assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+ErrorDocument 404 /404.html
