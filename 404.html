@@ -7,6 +7,21 @@
   <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
   <link rel="stylesheet" href="/assets/css/style.css" />
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '222745862503717');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=222745862503717&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body class="linkbio-body">
   <main class="linkbio-card" style="padding-top: 40px;">
@@ -19,5 +34,31 @@
       <a href="https://api.whatsapp.com/send?phone=6289618522970" target="_blank" rel="noopener" class="bio-btn">Hubungi Admin via WhatsApp</a>
     </div>
   </main>
+  <script>
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest("a[href]");
+      if (!a || typeof window.fbq !== "function") return;
+      var href = a.getAttribute("href") || "";
+      if (href.indexOf("api.whatsapp.com") !== -1 || href.indexOf("wa.me") !== -1) {
+        var payload = {
+          content_name: "Admin Ergoo 404",
+          content_category: "wa_404"
+        };
+        window.fbq("track", "Contact", payload);
+        window.fbq("track", "Lead", payload);
+      } else if (/shopee\.co\.id|shopee\.com\.my|shopee\.sg|tokopedia\.com|tiktok\.com/i.test(href)) {
+        var channel = "marketplace";
+        if (href.indexOf("shopee.co.id") !== -1) channel = "shopee_id";
+        else if (href.indexOf("shopee.com.my") !== -1) channel = "shopee_my";
+        else if (href.indexOf("shopee.sg") !== -1) channel = "shopee_sg";
+        else if (href.indexOf("tokopedia.com") !== -1) channel = "tokopedia";
+        else if (href.indexOf("tiktok.com") !== -1) channel = "tiktok_shop";
+        window.fbq("trackCustom", "OutboundMarketplace", {
+          channel: channel,
+          location: window.location.pathname
+        });
+      }
+    });
+  </script>
 </body>
 </html>

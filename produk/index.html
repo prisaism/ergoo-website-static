@@ -10,7 +10,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css?v=3" />
+  <link rel="stylesheet" href="../assets/css/style.css?v=27" />
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '222745862503717');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=222745862503717&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 <body data-base="../" data-page="product-detail">
 
@@ -63,19 +78,62 @@
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="../">Home</a> <span>/</span>
       <a href="../katalog/">Katalog</a> <span>/</span>
+      <a id="crumbCategory" href="../katalog/">Kategori</a> <span>/</span>
       <span id="crumbSku">Produk</span>
     </nav>
 
     <section id="productDetailRoot" class="pd-layout" aria-live="polite"></section>
 
-    <!-- Testimoni Pembeli (Siap Update Berkala dari Shopee) -->
-    <section id="testimoni" class="pd-reviews-section">
-      <div class="guarantee-head" style="text-align:left; margin-bottom:14px;">
-        <span class="guarantee-pill">Testimoni Pembeli</span>
-        <h2 class="section-title" style="font-size:20px; margin-bottom:4px;">Ulasan &amp; Penilaian Produk di Shopee</h2>
-        <p class="section-sub" id="reviewSubtitle">Ulasan asli dari pembeli ERGOO Official (@ergoo.yk) — diperbarui berkala.</p>
+    <section id="productDetailsBelow" class="pd-details-section" aria-live="polite"></section>
+
+    <section id="garansi-kepuasan" class="pd-detail-card" style="margin-top: 20px;" aria-label="Garansi Kepuasan ERGOO">
+      <div class="guarantee-head" style="text-align:left; margin-bottom:16px;">
+        <h2 class="section-title" style="font-size:20px; margin-bottom:6px;">Garansi Kepuasan Ergoo</h2>
+        <p class="section-sub">Tidak perlu khawatir jika barang yang diterima RUSAK / CACAT / MENGECEWAKAN / TIDAK SESUAI EKSPEKTASI karena tersedia layanan RETUR atau REFUND, semua biaya pengiriman akan kami tanggung.</p>
       </div>
+      <div class="usp-grid">
+        <div class="usp-card">
+          <div class="usp-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          </div>
+          <h3 class="usp-card-title">Garansi Ganti / Refund</h3>
+          <p class="usp-card-desc">Tidak puas dengan produk atau rusak di jalan? Langsung ganti baru atau refund</p>
+        </div>
+        <div class="usp-card">
+          <div class="usp-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <h3 class="usp-card-title">Tanpa Video Unboxing</h3>
+          <p class="usp-card-desc">Klaim mudah tanpa ribet, cukup chat admin tanpa syarat video unboxing</p>
+        </div>
+        <div class="usp-card">
+          <div class="usp-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+          </div>
+          <h3 class="usp-card-title">Free Retur 100%</h3>
+          <p class="usp-card-desc">Ongkos kirim pengembalian barang ditanggung penuh oleh ERGOO</p>
+        </div>
+        <div class="usp-card">
+          <div class="usp-icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+          </div>
+          <h3 class="usp-card-title">Full Refund 100%</h3>
+          <p class="usp-card-desc">Dana kembali utuh tanpa potongan jika produk tidak sesuai ekspektasi</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimoni" class="pd-reviews-section">
+      <h2 class="section-title" style="font-size:18px; margin:0 0 16px;">Penilaian Produk</h2>
       <div id="reviewsContainer"></div>
+    </section>
+
+    <section id="produk-serupa" class="pd-detail-card pd-related-section" style="margin-top: 20px;" aria-label="Produk Serupa">
+      <div class="pd-related-head">
+        <h2 class="section-title" style="font-size:18px; margin:0;">Produk Serupa</h2>
+        <a href="../katalog/" class="pd-related-all">Lihat Semua &rsaquo;</a>
+      </div>
+      <div id="relatedProductsGrid" class="pd-related-grid"></div>
     </section>
   </main>
 
@@ -196,7 +254,7 @@
     </div>
   </div>
 
-  <script src="../assets/js/products.js"></script>
-  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/products.js?v=36"></script>
+  <script src="../assets/js/app.js?v=36"></script>
 </body>
 </html>
